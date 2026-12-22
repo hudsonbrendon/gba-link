@@ -18,7 +18,7 @@ void logf(const char *fmt, ...);
 void link_restart(const char *why);
 extern const char *const LINK_VERSION;
 
-static const char *const REPO = "https://github.com/99retro/gba-link";
+static const char *const REPO = "https://github.com/hudsonbrendon/gba-link";
 static SemaphoreHandle_t lock;
 static String latest, state, from;  // behind the lock. from: a firmware from somewhere else, asked for on the page
 static volatile bool automatic, want_look, want_install, want_try, installed;

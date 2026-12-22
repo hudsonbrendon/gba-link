@@ -13,7 +13,7 @@
 <meta property="og:title" content="GBA Link">
 <meta property="og:description" content="An ESP32-S3 on the link port of a real Game Boy Advance: RetroAchievements, save copies, Google Drive, Discord and Home Assistant.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://99retro.github.io/gba-link/img/web-home.webp">
+<meta property="og:image" content="https://hudsonbrendon.github.io/gba-link/img/web-home.webp">
 <link rel="icon" href="icon.png" type="image/png">
 <link rel="stylesheet" href="sprites.css">
 <link rel="stylesheet" href="kit.css">
@@ -206,8 +206,8 @@ dl{margin:0}
     <p data-i="lede">GBA Link is an ESP32-S3 on four wires of the link port, plus a modified kernel for the EZ-Flash Omega Definitive Edition. While you play, it reads the game's memory through the link port: it checks RetroAchievements, keeps copies of your saves, backs them up to Google Drive and tells Discord what you are playing. No game on the SD card is changed.</p>
     <div class="btns">
       <a class="btn" href="#install" data-i="hero_install">Install firmware</a>
-      <a class="btn b" href="https://github.com/99retro/gba-link" data-i="hero_git">GitHub</a>
-      <a class="btn b" href="https://github.com/99retro/gba-link/releases/latest" data-i="hero_release">Latest release</a>
+      <a class="btn b" href="https://github.com/hudsonbrendon/gba-link" data-i="hero_git">GitHub</a>
+      <a class="btn b" href="https://github.com/hudsonbrendon/gba-link/releases/latest" data-i="hero_release">Latest release</a>
       <a class="btn b" href="roms.html" data-i="hero_roms">microSD manager</a>
     </div>
   </section>
@@ -228,7 +228,7 @@ dl{margin:0}
     <li class="me" data-by="link port, 4 wires" data-i-by="by_port"><span data-i="chain_link">GBA Link<small>ESP32-S3</small></span></li>
     <li data-by="Wi-Fi"><span data-i="chain_net">Phone, RetroAchievements, Drive, Discord, Home Assistant<small>browser, cloud, MQTT</small></span></li>
   </ul>
-  <p data-i="chain_p">When a game is started with <b>BOOT WITH ADDON</b>, the Link kernel attaches a small agent (about 800 bytes) to the game's interrupt handler. The ESP32 talks to it over the link port in multiplayer mode, 16 bits at a time, and can read any of the GBA's memory: work RAM, save RAM, ROM, registers. It is a sibling of <a href="https://99retro.github.io/ps1-link/">PS1 Link</a> and <a href="https://99retro.github.io/sc64-link/">SC64 Link</a>.</p>
+  <p data-i="chain_p">When a game is started with <b>BOOT WITH ADDON</b>, the Link kernel attaches a small agent (about 800 bytes) to the game's interrupt handler. The ESP32 talks to it over the link port in multiplayer mode, 16 bits at a time, and can read any of the GBA's memory: work RAM, save RAM, ROM, registers. It is a sibling of <a href="https://hudsonbrendon.github.io/ps1-link/">PS1 Link</a> and <a href="https://hudsonbrendon.github.io/sc64-link/">SC64 Link</a>.</p>
 </section>
 
 <section class="panel" id="features">
@@ -316,7 +316,7 @@ dl{margin:0}
       <small data-i="s1p">Or with PlatformIO, from the repository:</small>
       <pre><code>cd firmware
 pio run -e link -t upload</code></pre></li>
-    <li><b data-i="s2">Put the Link kernel on the SD card.</b><small data-i="s2s">Download <a href="https://github.com/99retro/gba-link/releases/latest">the kernel file of the latest release</a> (<code>gba-link-kernel-1.03.bin</code>), copy it to the root of the cartridge's microSD and rename it <code>ezkernelnew.bin</code>. Put the cartridge in the GBA, hold R while you power it on, and wait until the update finishes.</small><small data-i="s2x">This is how an official kernel update is done. To go back, do the same with the official 1.03 kernel from EZ-Flash.</small></li>
+    <li><b data-i="s2">Put the Link kernel on the SD card.</b><small data-i="s2s">Download <a href="https://github.com/hudsonbrendon/gba-link/releases/latest">the kernel file of the latest release</a> (<code>gba-link-kernel-1.03.bin</code>), copy it to the root of the cartridge's microSD and rename it <code>ezkernelnew.bin</code>. Put the cartridge in the GBA, hold R while you power it on, and wait until the update finishes.</small><small data-i="s2x">This is how an official kernel update is done. To go back, do the same with the official 1.03 kernel from EZ-Flash.</small></li>
     <li><b data-i="s3">Start a game with BOOT WITH ADDON.</b><small data-i="s3s">That is what attaches the agent. CLEAN BOOT still runs games exactly as before, without the Link.</small></li>
     <li><b data-i="s4">Open the Link's page.</b><small data-i="s4s">At <code>http://gbalink.local/</code>: sign in to RetroAchievements, and in Library pick your ROM folder so the Link knows which ROM is which. Drive, Discord and Home Assistant are in Online and System, whenever you want them.</small></li>
   </ol>
@@ -335,7 +335,7 @@ pio run -e link -t upload</code></pre></li>
     <a class="btn b" href="case/lid-buttons.stl" download data-i="case_b1">Lid: buttons</a>
     <a class="btn b" href="case/lid-mark.stl" download data-i="case_b2">Lid: logo</a>
   </div>
-  <p data-i="case_s">For the face in colours, the pieces of each lid are in <a href="https://github.com/99retro/gba-link/tree/main/docs/case/multicolour">multicolour</a>, one file per colour.</p>
+  <p data-i="case_s">For the face in colours, the pieces of each lid are in <a href="https://github.com/hudsonbrendon/gba-link/tree/main/docs/case/multicolour">multicolour</a>, one file per colour.</p>
 </section>
 
 <section class="panel" id="limits">
@@ -363,9 +363,9 @@ pio run -e link -t upload</code></pre></li>
 <footer class="panel">
   <h2 data-i="foot_h">Links and credits</h2>
   <ul class="list">
-    <li><a class="row" href="https://github.com/99retro/gba-link"><b data-i="ft1">Repository</b><span class="v">[99retro/gba-link]</span></a></li>
-    <li><a class="row" href="https://github.com/99retro/gba-link/releases"><b data-i="ft2">Releases</b><span class="v" data-i="ft2v">[each version, with its files]</span></a></li>
-    <li><a class="row" href="https://github.com/99retro/omega-de-kernel"><b data-i="ft3">Link kernel</b><span class="v">[99retro/omega-de-kernel]</span></a></li>
+    <li><a class="row" href="https://github.com/hudsonbrendon/gba-link"><b data-i="ft1">Repository</b><span class="v">[hudsonbrendon/gba-link]</span></a></li>
+    <li><a class="row" href="https://github.com/hudsonbrendon/gba-link/releases"><b data-i="ft2">Releases</b><span class="v" data-i="ft2v">[each version, with its files]</span></a></li>
+    <li><a class="row" href="https://github.com/hudsonbrendon/omega-de-kernel"><b data-i="ft3">Link kernel</b><span class="v">[hudsonbrendon/omega-de-kernel]</span></a></li>
     <li><a class="row" href="https://retroachievements.org"><b>RetroAchievements</b><span class="v">[retroachievements.org]</span></a></li>
     <li><a class="row" href="https://github.com/RetroAchievements/rcheevos"><b>rcheevos</b><span class="v">[RetroAchievements/rcheevos]</span></a></li>
     <li><a class="row" href="privacy.html"><b data-i="ft4">Privacy</b><span class="v" data-i="ft4v">[what the Link keeps, and where]</span></a></li>
@@ -375,7 +375,7 @@ pio run -e link -t upload</code></pre></li>
 
 <nav class="dock" aria-label="Actions">
   <a class="btn" href="#install" data-i="dock_install">Install</a>
-  <a class="btn b" href="https://github.com/99retro/gba-link" data-i="dock_git">GitHub</a>
+  <a class="btn b" href="https://github.com/hudsonbrendon/gba-link" data-i="dock_git">GitHub</a>
   <a class="btn b" href="#top" data-i="dock_top">Top</a>
 </nav>
 

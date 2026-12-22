@@ -1,5 +1,5 @@
 // GBA Link: an ESP32-S3 on the Game Boy Advance link port, talking to the link agent that the EZ-Flash kernel
-// (99retro/omega-de-kernel) adds to every game it starts with "BOOT WITH ADDON".
+// (hudsonbrendon/omega-de-kernel) adds to every game it starts with "BOOT WITH ADDON".
 //
 //   - Wi-Fi: joins the saved network; with none (or out of reach) it opens the access point "GBA-Link", where
 //     http://192.168.4.1/ takes the network.

@@ -1,6 +1,6 @@
 # GBA Link case (YD-ESP32-S3 / "YD-ESP32-23 2022-V1.3") - runs INSIDE Blender (1 unit = 1 mm).
 # The board, every clearance, the rails and the snap latch are those of the PS1 Link and SC64 Link
-# cases (github.com/99retro/sc64-link, case/, printed and fitted). What is new here: half of a GBA link
+# cases (github.com/hudsonbrendon/sc64-link, case/, printed and fitted). What is new here: half of a GBA link
 # cable is soldered into the board (GPIO 11, 12, 13 and GND), so the left wall is a cable channel with a
 # zig-zag strain relief and a round exit in the antenna end, and the lid has a wire channel underneath.
 #   VARIANT = "buttons"   a GBA's face: the D-pad, a screen, A and B, as raised pixel caps

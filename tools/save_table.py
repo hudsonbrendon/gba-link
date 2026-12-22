@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """firmware/src/save_table.h and docs/saves.json from the EZ-Flash kernel's own table of save types (source/saveMODE.h of
-99retro/omega-de-kernel, Apache-2.0): per game code, the save type the kernel gives the game and its name.
+hudsonbrendon/omega-de-kernel, Apache-2.0): per game code, the save type the kernel gives the game and its name.
 
     python3 tools/save_table.py ~/Github/omega-de-kernel/source/saveMODE.h
 """

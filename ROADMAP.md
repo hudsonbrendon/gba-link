@@ -22,7 +22,7 @@ What's done is in [CHANGELOG.md](CHANGELOG.md). What's next, roughly in order:
 - [ ] In the manager: which games have achievements (RetroAchievements hash list), free space, cover art.
 - [ ] Game covers in the library (RetroAchievements boxart).
 - [ ] More languages (es, de, fr, ja).
-- [ ] Kernel releases on 99retro/omega-de-kernel itself, and the agent's mGBA test in CI.
+- [ ] Kernel releases on hudsonbrendon/omega-de-kernel itself, and the agent's mGBA test in CI.
 - [ ] Host tests for the save layout conversion and the library parser.
 
 ## What the sibling Links have (SAROO, SC64, PS1) and GBA Link does not yet

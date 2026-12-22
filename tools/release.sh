@@ -1,6 +1,6 @@
 #!/bin/sh
 # Puts what the project hands out into docs/ and kernel/: the ESP32 firmware the site's installer
-# writes (docs/firmware/), and the two kernels built from 99retro/omega-de-kernel (kernel/).
+# writes (docs/firmware/), and the two kernels built from hudsonbrendon/omega-de-kernel (kernel/).
 # Needs PlatformIO and Docker.   tools/release.sh [firmware|kernel]
 set -e
 root=$(cd "$(dirname "$0")/.." && pwd)

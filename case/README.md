@@ -9,7 +9,7 @@ into a notch in each rail. To open it, push the lid towards the USB end. With th
 in it cannot slide out. No screws, no supports.
 
 The board, every clearance, the rails and the latch are those of the
-[SC64 Link case](https://github.com/99retro/sc64-link/tree/main/case), which was printed and fitted
+[SC64 Link case](https://github.com/hudsonbrendon/sc64-link/tree/main/case), which was printed and fitted
 on a Bambu Lab A1 in PLA (0.4 mm nozzle, 0.20 mm layers), and of the PS1 Link case made from it.
 What is new here is the cable: a channel along one long wall, a zig-zag that holds the cable, a round
 exit, a wire channel under the lid, and the two lids. **None of it has been printed yet**: the parts
