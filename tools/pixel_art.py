@@ -328,16 +328,9 @@ def sprites_css():
                                              for name, draw in SPRITES.items()) + "}/*</sprites>*/"
 
 
-def docs_css():
-    """The site's sprites: the mark, the caret and the flags, for its language key (docs/kit.css)."""
-    keep = ["logo", "caret", "a", "b"] + ["flag-" + c for c in FLAGS]
-    return ("/* drawn by tools/pixel_art.py */\n:root{" + "".join("--px-%s:url(data:image/png;base64,%s);" % (n, base64.b64encode(SPRITES[n]().png()).decode())
-                                                              for n in keep) + "}\n").encode()
-
-
 def outputs():
     m = mark()
-    return {"docs/sprites.css": docs_css(),"brand/logo-mark.png": m.png(16), "brand/logo-mark.svg": m.svg(8), "docs/icon.png": m.png(2),
+    return {"brand/logo-mark.png": m.png(16), "brand/logo-mark.svg": m.svg(8), "docs/icon.png": m.png(2),
             "docs/brand/logo-mark.svg": m.svg(8), "docs/brand/logo-mark.png": m.png(16)}
 
 

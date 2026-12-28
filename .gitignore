@@ -4,3 +4,5 @@ __pycache__/
 kernel/*.bin
 firmware/lib/rcheevos/
 firmware/src/ui.h
+# the frames of the film: a release has them (film/README.md)
+docs/film/

@@ -1,0 +1,37 @@
+# The project page: docs/ as it is in the repository, plus the film at its top, which is a file of
+# the release "site-film" (see film/README.md).
+name: Page
+on:
+  push:
+    branches: [main]
+    paths: [docs/**, .github/workflows/pages.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+jobs:
+  publish:
+    name: Publish
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: The film
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download site-film -R ${{ github.repository }} -p film.tar.gz -O - | tar xz -C docs
+          for c in black white; do for s in lg sm; do
+            test "$(ls docs/film/$c/$s/[0-9]*.webp | wc -l)" -eq "$(($(jq .last docs/film.json) + 1))"; test -s docs/film/$c/$s/tiles.webp
+          done; test -s docs/film/$c/closing.webp; done
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: docs
+      - id: pages
+        uses: actions/deploy-pages@v5

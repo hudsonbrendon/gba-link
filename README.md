@@ -98,6 +98,7 @@ A printable case for the ESP32-S3 (38 × 69 × 11 mm): the link cable runs insid
 cd firmware && pio run -e link             # firmware (the page is embedded at build time)
 pio run -e ota -t upload                   # update a Link on the network (gbalink.local)
 python3 tools/dev_server.py                # the page with a fake Link, at http://localhost:8790/
+                                           # the film at the top of the site: film/README.md
 tools/release.sh                           # firmware into docs/firmware, both kernels into kernel/ (needs Docker)
 ```
 

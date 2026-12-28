@@ -1,82 +1,101 @@
 <!doctype html>
-<!-- The EZ-Flash's microSD, from the browser: games and their saves (SAVER/<game>.sav). Everything
-     happens on this computer through the File System Access API (Chrome, Edge); nothing is sent anywhere. -->
+<!-- One of the small pages of the GBA Link project. It wears the main page's look (index.html): site.css, gba.css and
+     site.js, which has no film to run here. The EZ-Flash's microSD, from the browser: games and their saves
+     (SAVER/<game>.sav). Everything happens on this computer through the File System Access API (Chrome, Edge);
+     nothing is sent anywhere. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#4b3f9e">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title data-i="rm_title">GBA Link: microSD manager</title>
 <link rel="icon" href="icon.png" type="image/png">
-<link rel="stylesheet" href="sprites.css">
-<link rel="stylesheet" href="kit.css">
-<script src="kit.js"></script>
+<script>
+// The language: ?lang=, else the one chosen here before, else the browser's, else English.
+var LANGUAGES={pt:"Português",en:"English",es:"Español",fr:"Français",de:"Deutsch",it:"Italiano",pl:"Polski",ro:"Română",sv:"Svenska",el:"Ελληνικά",ru:"Русский",ja:"日本語",zh:"简体中文","zh-Hant":"繁體中文"},LANGUAGE="en";
+try{var q=new URLSearchParams(location.search).get("lang"),s=localStorage.getItem("lang");
+  LANGUAGE=LANGUAGES[q]?q:LANGUAGES[s]?s:(navigator.languages||[navigator.language||"en"]).map(function(l){return /^zh-(tw|hk|mo|hant)/i.test(l)?"zh-Hant":l.toLowerCase().slice(0,2)}).filter(function(l){return LANGUAGES[l]})[0]||"en"}catch(e){}
+// A language of the page's own is not for the browser to translate again.
+if(LANGUAGE!=="en"){var r=document.documentElement;r.lang={pt:"pt-BR",zh:"zh-Hans"}[LANGUAGE]||LANGUAGE;r.setAttribute("translate","no");r.classList.add("wait")}</script>
+<script>
+{ let t; try { t = localStorage.theme; } catch { /* private window */ }
+  document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }
+</script>
+<link rel="preload" href="fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="gba.css">
+<script type="module" src="site.js"></script>
 <style>
-@font-face{font-family:"Jersey 15";src:url(fonts/jersey15.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"VT323";src:url(fonts/vt323.woff2) format("woff2");font-display:swap}
-:root{--shell:#4b3f9e;--shell2:#3d3286;--ink:#14121f;--bezel:#22203a;--row:#2f2d52;--glacier:#8fb8de;--pink:#ff5fa8;--fuchsia:#c43a7c;--paper:#f2eefc;--dim:#a9a3d6;--ok:#8fd14f;--bad:#e0566a;--px:4px;
-  --edge:0 calc(-1*var(--px)) 0 0 var(--ink),0 var(--px) 0 0 var(--ink),calc(-1*var(--px)) 0 0 0 var(--ink),var(--px) 0 0 0 var(--ink)}
-*{box-sizing:border-box}
-html{background:var(--shell)}
-body{margin:0;min-height:100vh;color:var(--paper);font:20px/1.3 "VT323",ui-monospace,monospace;
-  background:radial-gradient(circle at 2px 2px,rgba(20,18,31,.22) 1.2px,transparent 1.6px) 0 0/12px 12px,linear-gradient(var(--shell),var(--shell2));background-attachment:fixed}
-a{color:var(--glacier)}
-.screen{max-width:1080px;margin:0 auto;padding:16px}
-header{display:flex;align-items:center;gap:14px;margin-bottom:24px;flex-wrap:wrap}
-header img{width:72px;image-rendering:pixelated;filter:drop-shadow(4px 4px 0 var(--ink))}
-header a.home{font:44px/.9 "Jersey 15",monospace;color:var(--paper);text-decoration:none;text-shadow:4px 4px 0 var(--ink)}
-header .sub{flex:1;min-width:0;color:var(--dim)}
-.panel{background:var(--bezel);padding:16px 20px 20px;margin-bottom:24px;box-shadow:var(--edge),8px 8px 0 4px rgba(20,18,31,.35)}
-h1,h2{display:flex;align-items:center;gap:10px;margin:0 0 12px;font:400 32px "Jersey 15",monospace;color:var(--glacier)}
-h1:before,h2:before{content:"";flex:none;width:12px;height:12px;background:var(--pink);box-shadow:0 0 0 2px var(--ink)}
-p{margin:8px 0;color:var(--dim)}
-.b{font:22px "Jersey 15",monospace;color:var(--paper);background:var(--fuchsia);border:0;padding:6px 14px;cursor:pointer;box-shadow:var(--edge),0 calc(2*var(--px)) 0 0 rgba(0,0,0,.35) inset;margin:4px 8px 4px 0}
-.b.alt{background:#5a4fb8}.b.x{background:#7a2a3a}.b.mini{font-size:18px;padding:2px 8px;margin:2px}
-.b:disabled{opacity:.45;cursor:default}
-.bar{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
-.warn{background:var(--ink);padding:10px 14px;color:var(--paper);margin:10px 0}
-table{width:100%;border-collapse:separate;border-spacing:0 6px}
-th{font:400 20px "Jersey 15",monospace;color:var(--glacier);text-align:left;padding:0 8px}
-td{background:var(--row);padding:6px 8px;vertical-align:middle}
-td.name{word-break:break-word}td.name small{display:block;color:var(--dim)}
-.tag{display:inline-block;background:#3a3480;padding:0 6px;margin:1px 4px 1px 0;font-size:17px}
-.tag.ok{background:#2d5a2a}.tag.no{background:#5a2a36}
-input[type=search]{font:inherit;width:100%;background:var(--ink);color:var(--paper);border:0;padding:6px 10px;box-shadow:var(--edge);margin:8px 0}
-#log{white-space:pre-wrap;font-size:17px;color:var(--dim);max-height:9em;overflow:auto}
-@media (max-width:700px){thead{display:none}tr,td{display:block}td{padding:4px 10px}tr{margin-bottom:8px}}
+.btn:disabled { opacity: .45; cursor: default; }
+#summary { margin-top: 20px; }
+#summary:empty { display: none; }
+.panel.all { display: block; }
+.panel.all > h2 { position: static; margin-bottom: 24px; }
+input { width: 100%; min-height: 48px; padding: 0 18px; border: 1px solid var(--line); border-radius: 24px; background: var(--card); color: var(--ink); font: inherit; }
+table { width: 100%; margin-top: 20px; border-collapse: collapse; }
+th { padding: 0 12px 10px 0; color: var(--soft); font-weight: 500; text-align: left; }
+td { padding: 14px 12px 14px 0; border-top: 1px solid var(--line); }
+td.name { font-weight: 500; overflow-wrap: anywhere; }
+td.name small { display: block; color: var(--soft); font-weight: 400; }
+.tag { display: inline-block; margin: 2px 6px 2px 0; padding: 1px 10px; border-radius: 12px; background: var(--card); font-size: .92rem; white-space: nowrap; }
+.tag.ok { background: #1f8a4c; color: #fff; }
+.tag.no { color: var(--soft); }
+.after .btn.mini { min-height: 36px; margin: 3px 6px 3px 0; padding: 0 14px; font-size: .92rem; }
+.after .btn.x:hover { border-color: #d43f52; color: #d43f52; }
+#log { max-height: 14em; margin-bottom: 20px; padding: 16px 20px; border-radius: 16px; background: var(--card); overflow: auto; white-space: pre-wrap; }
+#ask { width: min(520px, calc(100vw - 24px)); margin: auto; padding: 28px; border: 0; border-radius: 24px; background: var(--bg); color: var(--ink); }
+#ask::backdrop { background: #0a0816b0; }
+#ask h2 { font-size: 1.8rem; }
+#ask p { margin: 12px 0 20px; color: var(--soft); white-space: pre-line; }
+#ask input { margin-bottom: 20px; }
+#ask .keys { display: flex; justify-content: flex-end; gap: 10px; }
+#ask .btn:not(.btn-primary) { border: 1px solid var(--line); }
+@media (max-width: 700px) { thead { display: none; } tr, td { display: block; } tr { padding: 14px 0; border-top: 1px solid var(--line); } td { padding: 3px 0; border: 0; } }
 </style>
 </head>
 <body>
-<div class="screen">
-<header>
-  <img src="brand/logo-mark.svg" alt="">
-  <a class="home" href="./">GBA LINK</a>
-  <span class="sub" data-i="rm_sub">microSD manager</span>
-  <div id="lang" translate="no"></div>
+<header class="header">
+  <div class="header-bar">
+    <a href="./" class="logo"><img src="brand/logo-mark.svg" alt="" width="34" height="34">GBA Link</a>
+    <nav class="nav" id="menu" aria-label="Sections">
+      <a href="./#build" data-i="tab_build">Build</a>
+      <a href="./#features" data-i="tab_features">Features</a>
+      <a href="./#case" data-i="tab_case">Case</a>
+      <a href="./#limits" data-i="tab_limits">Limits</a>
+      <a href="roms.html" data-i="hero_roms">microSD manager</a>
+    </nav>
+    <div class="header-actions">
+      <select class="lang" id="lang" aria-label="Language" translate="no" hidden></select>
+      <button class="icon-btn" id="theme" type="button"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"/></svg></button>
+      <a href="./#install" class="btn btn-primary btn-sm" data-i="dock_install">Install</a>
+      <button class="icon-btn menu-btn" id="open" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
 </header>
 
-<div class="panel">
+<main class="container after small" id="top">
+<section class="panel">
   <h1 data-i="rm_head">The EZ-Flash's microSD</h1>
   <p data-i="rm_intro">Put the card in this computer and open it here: see every game with its save type and its save, add games, rename or delete them, back up and put back saves. All of it happens on this computer; nothing is uploaded. In the window, go into the card and press Select (Chrome refuses the card picked straight from the sidebar).</p>
-  <div id="nofs" class="warn" hidden data-i="rm_nofs">This page needs Chrome or Edge on a computer (File System Access API).</div>
-  <div class="bar">
-    <button class="b" id="open" data-i="rm_open">Open the microSD</button>
-    <button class="b alt" id="add" disabled data-i="rm_add">Add games</button>
-    <button class="b alt" id="backup" disabled data-i="rm_backup">Back up every save</button>
+  <p class="flag end" id="nofs" hidden data-i="rm_nofs">This page needs Chrome or Edge on a computer (File System Access API).</p>
+  <div class="install">
+    <button class="btn main" id="card" data-i="rm_open">Open the microSD</button>
+    <button class="btn" id="add" disabled data-i="rm_add">Add games</button>
+    <button class="btn" id="backup" disabled data-i="rm_backup">Back up every save</button>
   </div>
   <p id="summary"></p>
-</div>
+</section>
 
-<div class="panel" id="games" hidden>
+<section class="panel all" id="games" hidden>
   <h2 data-i="rm_games">Games</h2>
   <input type="search" id="find" placeholder="Search" aria-label="Search">
   <table><thead><tr><th data-i="rm_c_game">Game</th><th data-i="rm_c_code">Code</th><th data-i="rm_c_save">Save</th><th></th></tr></thead><tbody id="rows"></tbody></table>
-</div>
+</section>
 
-<div class="panel"><h2 data-i="rm_log">What happened</h2><div id="log">—</div>
-<p data-i="rm_notes">Saves live in SAVER/, named like the game's file with .sav: the EZ-Flash writes them there when you turn the console off after playing. Before a save is replaced, the old one is kept as SAVER/&lt;game&gt;.sav.bak.</p></div>
-</div>
+<section class="panel">
+  <h2 data-i="rm_log">What happened</h2>
+  <div id="log">—</div>
+  <p data-i="rm_notes">Saves live in SAVER/, named like the game's file with .sav: the EZ-Flash writes them there when you turn the console off after playing. Before a save is replaced, the old one is kept as SAVER/&lt;game&gt;.sav.bak.</p>
+</section>
 
 <div hidden id="words">
 <span data-i="rm_summary">%s games · %s with a save · %s MB</span>
@@ -97,17 +116,68 @@ input[type=search]{font:inherit;width:100%;background:var(--ink);color:var(--pap
 <span data-i="rm_cancel">Cancel</span>
 <span data-i="rm_ask">Are you sure?</span>
 </div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <a href="./" class="logo"><img src="brand/logo-mark.svg" alt="" width="40" height="40">GBA Link</a>
+      <div class="footer-links"><a href="https://hudsonbrendon.github.io/ps1-link/">PS1 Link</a><a href="https://hudsonbrendon.github.io/sc64-link/">SC64 Link</a><a href="https://hudsonbrendon.github.io/saroo-link/">SAROO Link</a><a href="https://github.com/hudsonbrendon/gba-link">GitHub</a></div>
+    </div>
+    <hr>
+    <p data-i="foot_p">GBA Link is free software under the GPL-3.0, by 99retro. The kernel is a fork of the EZ-Flash Omega DE kernel. It is not affiliated with Nintendo, EZ-Flash or RetroAchievements. Game Boy Advance is a trademark of Nintendo.</p>
+  </div>
+</footer>
 <script>
+(function(){
+  var root=document.documentElement,pick=document.getElementById("lang");
+  pick.innerHTML=Object.keys(LANGUAGES).map(function(k){return '<option value="'+k+'">'+LANGUAGES[k]+"</option>"}).join("");
+  pick.value=LANGUAGE;pick.hidden=false;
+  pick.onchange=function(){try{localStorage.setItem("lang",pick.value)}catch(e){}if(location.search)location.search="";else location.reload()};
+  function done(){root.classList.remove("wait")}
+  if(LANGUAGE==="en")return;
+  // Pictures with words in them: English ones, and Portuguese ones under img/pt/.
+  if(LANGUAGE==="pt")document.querySelectorAll("img[data-l10n]").forEach(function(i){i.src=i.getAttribute("src").replace("img/","img/pt/")});
+  setTimeout(done,2500);
+  fetch("lang/"+LANGUAGE+".json").then(function(r){return r.json()}).then(function(t){
+    document.querySelectorAll("[data-i]").forEach(function(e){var v=t[e.dataset.i];if(v)e.innerHTML=v});
+    document.querySelectorAll("[data-i-alt]").forEach(function(e){var v=t[e.dataset.iAlt];if(v)e.alt=v});
+    document.querySelectorAll("[data-i-by]").forEach(function(e){var v=t[e.dataset.iBy];if(v)e.dataset.by=v});
+    var d=document.querySelector('meta[name="description"]');if(d&&t.meta_description)d.content=t.meta_description;
+    window.TEXTS=t;window.dispatchEvent(new Event("texts"));done();
+  }).catch(done);
+})();
+</script>
+<script>
+// The page's question box. ask(text) resolves true or false; with {value} it asks for a line of text and resolves
+// it, or null when cancelled. ok/cancel: the keys' names in the page's language.
+function ask(text, opt = {}) {
+  let d = document.getElementById("ask");
+  if (!d) {
+    d = document.createElement("dialog"); d.id = "ask";
+    d.innerHTML = '<form method="dialog"><h2></h2><p></p><input name="v" autocomplete="off"><div class="keys"><button class="btn btn-sm" value="no"></button><button class="btn btn-sm btn-primary" value="yes"></button></div></form>';
+    document.body.appendChild(d);
+  }
+  const [h, p, input, no, yes] = d.querySelectorAll("h2,p,input,button");
+  h.textContent = opt.title || "?"; p.textContent = text;
+  no.textContent = opt.cancel || "Cancel"; yes.textContent = opt.ok || "OK";
+  input.hidden = opt.value === undefined; input.value = opt.value || "";
+  return new Promise(done => {
+    d.returnValue = "";
+    d.onclose = () => done(opt.value === undefined ? d.returnValue == "yes" : d.returnValue == "yes" ? input.value : null);
+    d.showModal(); (input.hidden ? no : input).focus();
+  });
+}
+
 const T=(k,...a)=>{let e=document.querySelector('[data-i="rm_'+k+'"]'),s=e?e.innerHTML.replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&amp;/g,"&"):k;for(const x of a)s=s.replace("%s",x);return s};
 const say=(text,value)=>ask(text,{title:T("ask"),ok:T("ok"),cancel:T("cancel"),value});
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";");
-langKey($("lang"),LANGUAGE,()=>location.search?location.search="":location.reload());
-langLoad(()=>{$("find").placeholder=T("search");draw()});
+addEventListener("texts",()=>{$("find").placeholder=T("search");draw()});
 function log(s){const l=$("log");l.textContent=(l.textContent=="—"?"":l.textContent+"\n")+new Date().toLocaleTimeString()+"  "+s;l.scrollTop=1e9}
 
 let root=null,saver=null,GAMES=[],TABLE={};
 fetch("saves.json").then(r=>r.json()).then(t=>{TABLE=t;draw()});
-if(!window.showDirectoryPicker){$("nofs").hidden=false;$("open").disabled=true}
+if(!window.showDirectoryPicker){$("nofs").hidden=false;$("card").disabled=true}
 
 // the cartridge header: title at 0xA0, game code at 0xAC, version at 0xBC, checksum at 0xBD
 async function header(file){const b=new Uint8Array(await file.slice(0xA0,0xC0).arrayBuffer());const s=(a,n)=>String.fromCharCode(...b.slice(a,a+n)).replace(/\0+$/,"").trim();
@@ -128,16 +198,16 @@ function draw(){if(!root)return;const q=$("find").value.toLowerCase(),mb=GAMES.r
     const t=TABLE[g.code],save=t?t[0]:"";return'<tr><td class="name">'+esc(g.name)+"<small>"+esc(g.path||"/")+(t?" · "+esc(t[1]):"")+"</small></td>"+
     '<td><span class="tag">'+esc(g.key)+"</span></td><td>"+(save?'<span class="tag">'+save+"</span>":'<span class="tag no">'+T("unknown")+"</span>")+
     (g.save?'<span class="tag ok">'+(g.save.size/1024).toFixed(g.save.size<1024?1:0)+" KB</span>":'<span class="tag no">'+T("nosave")+"</span>")+"</td><td>"+
-    (g.save?'<button class="b mini alt" data-a="get" data-n="'+i+'">'+T("get")+"</button>":"")+
-    '<button class="b mini alt" data-a="put" data-n="'+i+'">'+T("put")+'</button><button class="b mini alt" data-a="rename" data-n="'+i+'">'+T("rename")+
-    '</button><button class="b mini x" data-a="del" data-n="'+i+'">'+T("del")+"</button></td></tr>"}).join("")}
+    (g.save?'<button class="btn mini" data-a="get" data-n="'+i+'">'+T("get")+"</button>":"")+
+    '<button class="btn mini" data-a="put" data-n="'+i+'">'+T("put")+'</button><button class="btn mini" data-a="rename" data-n="'+i+'">'+T("rename")+
+    '</button><button class="btn mini x" data-a="del" data-n="'+i+'">'+T("del")+"</button></td></tr>"}).join("")}
 $("find").oninput=draw;
 
 async function copy(file,dir,name){const w=await (await dir.getFileHandle(name,{create:true})).createWritable();await w.write(file);await w.close()}
 function download(file,name){const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 async function folder(path){let d=root;for(const p of path.split("/").filter(Boolean))d=await d.getDirectoryHandle(p,{create:true});return d}
 
-$("open").onclick=async()=>{try{root=await window.showDirectoryPicker({id:"ezflash",mode:"readwrite"});log(root.name);await scan()}catch(e){if(e.name!="AbortError")log(e.message)}};
+$("card").onclick=async()=>{try{root=await window.showDirectoryPicker({id:"ezflash",mode:"readwrite"});log(root.name);await scan()}catch(e){if(e.name!="AbortError")log(e.message)}};
 $("add").onclick=async()=>{try{const hs=await window.showOpenFilePicker({multiple:true,types:[{description:"GBA",accept:{"application/octet-stream":[".gba"]}}]});
   const where=await say(T("where"),(GAMES[0]&&GAMES[0].path)||"");if(where===null)return;const d=await folder(where);
   for(const h of hs){const f=await h.getFile();await copy(f,d,f.name);log(T("added",f.name,where||"/"))}await scan()}catch(e){if(e.name!="AbortError")log(e.message)}};

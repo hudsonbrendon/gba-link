@@ -16,7 +16,7 @@ for name in ("index.html", "privacy.html", "roms.html"):
     for m in re.finditer(r'data-by="([^"]*)"\s+data-i-by="([^"]+)"', page):
         english[m.group(2)] = m.group(1)
 (docs / "lang" / "en.json").write_text(json.dumps(english, ensure_ascii=False, indent=1) + "\n")
-SCRIPT = {"meta_description"}  # texts only a script uses
+SCRIPT = {"meta_description", "theme_light_aria", "theme_dark_aria"}  # texts only a script uses
 tags = lambda text: sorted(re.findall(r"<[^>]+>", text))
 bad = 0
 for path in sorted((docs / "lang").glob("*.json")):
